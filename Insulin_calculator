@@ -1,0 +1,36 @@
+import streamlit as st
+
+st.title("Insulin Pen Calculator")
+
+st.markdown(
+    """
+    <style>
+    .stApp {
+       background-color: grey;
+    }
+    </style>
+    """,
+    unsafe_allow_html = True
+)
+
+
+
+try:
+    answer1 = st.number_input("How many units per day should patient take? Note Check the prescription.")
+
+    answer2 = st.number_input("Duration for medication? Note Check the prescription.")
+
+    answer3 = st.number_input("What is the volume per pen (in mls)? Note Read the box. For example, 3ml")
+
+    formula1 = answer1 * answer2
+    formula2 = (answer3 * 100) // 1
+
+    total = formula1 / formula2
+
+    if st.button("Number Of Pens"):
+        st.success(f"The total number of pens to be given to patient will be {round(total)} 🖋️")
+
+except Exception as e:
+    st.error(f"There is an error. Because {e} ❌")
+
+st.write("© Copywrite, Isaac, 2026")
